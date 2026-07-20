@@ -1,0 +1,7 @@
+venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+LEARNING_NOTES.md
+.claude/settings.local.json
