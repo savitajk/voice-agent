@@ -24,3 +24,4 @@ class AgentState(TypedDict):
     failed_attempts: int          # consecutive low-confidence/unknown turns
     escalate: bool
     agent_response: str
+    end_call: bool

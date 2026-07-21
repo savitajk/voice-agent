@@ -151,3 +151,12 @@ def handle_escalation_node(state: AgentState) -> dict:
         "agent_response": response,
         "escalate": True,  # stays true so build_graph.py's loop can detect and end the call
     }
+
+def handle_goodbye_node(state: AgentState) -> dict:
+    response = "Thanks for calling Sunrise Family Clinic — have a great day!"
+    return {
+        "messages": state["messages"] + [{"role": "agent", "content": response}],
+        "agent_response": response,
+        "current_flow": None,
+        "end_call": True,   # NEW: signals the voice server to hang up after speaking this
+    }

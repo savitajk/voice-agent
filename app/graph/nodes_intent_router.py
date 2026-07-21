@@ -21,5 +21,7 @@ def route_by_intent(state: AgentState) -> str:
         return "handle_reschedule"
     elif intent == "question":
         return "handle_question"
+    elif intent == "goodbye":
+        return "handle_goodbye"
     else:
         return "handle_unknown"

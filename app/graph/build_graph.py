@@ -16,6 +16,7 @@ from app.graph.nodes_handlers import (
     handle_question_node,
     handle_unknown_node,
     handle_escalation_node,
+    handle_goodbye_node,
 )
 from app.graph.nodes_start_router import route_start
 from app.graph.nodes_escalation import check_escalation_node
@@ -31,6 +32,7 @@ def build_graph():
     graph.add_node("handle_unknown", handle_unknown_node)
     graph.add_node("check_escalation", check_escalation_node)
     graph.add_node("handle_escalation", handle_escalation_node)
+    graph.add_node("handle_goodbye", handle_goodbye_node)
 
     graph.add_conditional_edges(START, route_start)
 
@@ -49,6 +51,7 @@ def build_graph():
         "handle_reschedule": "handle_reschedule",
         "handle_question": "handle_question",
         "handle_unknown": "handle_unknown",
+        "handle_goodbye": "handle_goodbye",
     },
 )
     graph.add_edge("handle_booking", END)
@@ -56,6 +59,7 @@ def build_graph():
     graph.add_edge("handle_question", END)
     graph.add_edge("handle_unknown", END)
     graph.add_edge("handle_escalation", END)
+    graph.add_edge("handle_goodbye", END)
 
     return graph.compile()
 
@@ -80,6 +84,7 @@ def run_call_loop():
         "failed_attempts": 0,
         "escalate": False,
         "agent_response": "",
+        "end_call": False,
     }
 
     # Greeting runs once, directly, since it doesn't need caller input.

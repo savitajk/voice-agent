@@ -12,9 +12,9 @@ from app.graph.state import AgentState
 
 
 # Literal[...] constrains Claude to exactly these categories via
-# structured output -- it cannot invent a 5th intent.
+# structured output -- it cannot invent a 6th intent.
 class IntentClassification(BaseModel):
-    intent: Literal["booking", "question", "reschedule", "unknown"] = Field(
+    intent: Literal["booking", "question", "reschedule", "goodbye", "unknown"] = Field(
         description="The caller's primary intent for this call"
     )
     confidence: float = Field(
@@ -33,7 +33,14 @@ def classify_intent_node(state: AgentState) -> dict:
     structured_llm = llm.with_structured_output(IntentClassification)
 
     prompt = f"""You are a clinic front-desk intent classifier.
-Classify the caller's message into exactly one intent category.
+Classify the caller's message into exactly one intent category:
+
+- booking: caller wants to schedule a new appointment
+- reschedule: caller wants to change an existing appointment
+- question: caller is asking about clinic policy, hours, insurance, pricing, etc.
+- goodbye: caller is ending the conversation or indicating they have nothing else to add
+  (e.g. "that's it, thank you", "no that's all", "okay bye", "nothing else", "I'm all set")
+- unknown: caller's intent is unclear or doesn't fit the above
 
 Caller said: "{latest_message}"
 """

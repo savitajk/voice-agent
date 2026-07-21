@@ -1,0 +1,11 @@
+fastapi==0.139.2
+uvicorn[standard]==0.51.0
+python-dotenv==1.2.2
+deepgram-sdk==3.2.7
+langchain-anthropic==1.4.8
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+langgraph==1.2.9
+pydantic==2.13.4
+faiss-cpu==1.14.3
+sentence-transformers==5.6.0
