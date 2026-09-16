@@ -2,6 +2,10 @@
 
 A real-time voice AI agent that answers phone calls for a clinic, understands caller intent, books/reschedules appointments, answers policy questions using RAG, and escalates to a human when needed — all over a live phone call.
 
+## Try it live
+
+Call **+1 (951) 709-2247** to talk to the deployed agent.
+
 ## Features
 
 - **Real phone calls** via Twilio (Media Streams)
@@ -84,7 +88,7 @@ python3 -m app.rag.build_index
 python3 -m app.graph.build_graph
 ```
 
-### 5. Run a real phone call
+### 5. Run a real phone call (local development)
 ```bash
 # Terminal 1
 python -m uvicorn app.voice.server:app --reload --port 8000
@@ -97,6 +101,10 @@ Then point your Twilio number's **Voice webhook** (A call comes in) at:
 https://YOUR-NGROK-URL.ngrok-free.dev/incoming-call
 ```
 Call your Twilio number from a verified caller ID (required on Twilio trial accounts).
+
+## Deployment
+
+The live version runs on [Railway](https://railway.app) as an always-on web service (`Procfile` runs `uvicorn app.voice.server:app --host 0.0.0.0 --port $PORT`). Environment variables (`ANTHROPIC_API_KEY`, `DEEPGRAM_API_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`) are set as Railway secrets rather than committed. The Twilio Voice webhook points at the Railway URL's `/incoming-call` endpoint instead of an ngrok tunnel.
 
 ## How a call flows through the system
 
@@ -114,7 +122,7 @@ Call your Twilio number from a verified caller ID (required on Twilio trial acco
 - Calendar and identity verification are mocked, not connected to a real system
 - No persistent logging (currently `print()` statements)
 - No automated tests yet
-- Not yet deployed anywhere — currently runs locally via ngrok tunnel
+- Deployed on Railway (see [Try it live](#try-it-live)); the server runs as an always-on web service, no local machine or ngrok tunnel required
 - Twilio trial account restrictions apply (verified caller IDs only, watermark on some features)
 
 ## Tech stack

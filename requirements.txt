@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 fastapi==0.139.2
 uvicorn[standard]==0.51.0
 python-dotenv==1.2.2
